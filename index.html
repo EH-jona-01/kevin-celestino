@@ -111,6 +111,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; }
 .more h3 { font-size: 15px; font-weight: 700; }
 .more p { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.more a { color: var(--accent); font-weight: 600; }
 
 .process { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; counter-reset: step; }
 .process li { padding: 0 12px 0 0; counter-increment: step; }
@@ -200,7 +201,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   .case-meta, .since { font-size: 10.5px; }
   .services { gap: 10px 18px; }
   .services p, .case-desc, .case ul.points li, .more p { font-size: 11.5px; }
-  .case { padding: 12px 0; break-inside: avoid; }
+  .case { padding: 12px 0; }
+  .case-head { break-after: avoid; }
+  .metrics, .quote, .case ul.points li, .tags { break-inside: avoid; }
+  .tags { break-before: avoid; }
   .metrics b { font-size: 17px; }
   .metrics span { font-size: 10px; }
   .process li, .more > div, .services > div { break-inside: avoid; }
@@ -219,7 +223,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 <header class="hero screen-only" aria-label="Presentación">
   <div class="hero-text">
-    <p class="kicker">Agentes de IA · Automatización · Meta Ads</p>
+    <p class="kicker">Agentes de IA · Automatización · Meta Ads · Video con IA</p>
     <h1>Kevin Jonathan Celestino Cruz</h1>
     <p>Conecto WhatsApp, redes, teléfono y tus datos en un solo sistema que atiende, vende y registra solo.</p>
     <div class="hero-stats">
@@ -230,14 +234,14 @@ ul { margin: 0; padding: 0; list-style: none; }
     <div class="hero-links"><a class="wa" href="https://wa.me/522721273231" target="_blank" rel="noopener">Escribime por WhatsApp</a><a class="pdf" href="cv-kevin-celestino.pdf" download>Descargar CV en PDF</a></div>
     <p class="hint">Arrastrá la red para girarla</p>
   </div>
-  <canvas id="net" aria-label="Red 3D de las herramientas que conecto: WhatsApp, n8n, agente de IA, Airtable, Meta Ads y más"></canvas>
+  <canvas id="net" aria-label="Red 3D de las herramientas que conecto: WhatsApp, Telegram, n8n, agente de IA, Airtable, Meta Ads y más"></canvas>
 </header>
 
 <div class="sheet">
   <aside class="side">
     <div class="print-only">
       <h1 class="name">Kevin Jonathan Celestino Cruz</h1>
-      <p class="role">Automatización con n8n, agentes de IA a medida y publicidad en Meta</p>
+      <p class="role">Automatización con n8n, agentes de IA a medida, publicidad en Meta y video con IA</p>
     </div>
 
     <div>
@@ -252,12 +256,16 @@ ul { margin: 0; padding: 0; list-style: none; }
     <div>
       <p class="label">Stack técnico</p>
       <div class="stack-group">
+        <h3>Lenguajes</h3>
+        <ul class="chips"><li>C++</li><li>Java</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>HTML</li><li>CSS</li><li>MQL5</li><li>Pine Script</li></ul>
+      </div>
+      <div class="stack-group">
         <h3>Automatización</h3>
-        <ul class="chips"><li>n8n self-hosted</li><li>Easypanel</li><li>Webhooks</li><li>Airtable</li><li>Error handling</li></ul>
+        <ul class="chips"><li>n8n self-hosted</li><li>VPS Hostinger</li><li>Easypanel</li><li>Webhooks</li><li>Airtable</li><li>Google Sheets</li><li>Bots de Telegram</li><li>Error handling</li></ul>
       </div>
       <div class="stack-group">
         <h3>IA y agentes</h3>
-        <ul class="chips"><li>Claude API</li><li>RAG</li><li>Vapi (voz)</li><li>Prompt engineering</li><li>Transcripción de audio</li></ul>
+        <ul class="chips"><li>Claude API</li><li>OpenAI API</li><li>RAG</li><li>Vapi (voz)</li><li>Prompt engineering</li><li>Transcripción de audio</li></ul>
       </div>
       <div class="stack-group">
         <h3>Ecosistema Meta</h3>
@@ -265,7 +273,11 @@ ul { margin: 0; padding: 0; list-style: none; }
       </div>
       <div class="stack-group">
         <h3>Desarrollo</h3>
-        <ul class="chips"><li>Node.js / Express</li><li>Next.js</li><li>PWA</li><li>Python</li><li>Remotion</li><li>Chrome Extensions</li><li>GitHub Pages</li></ul>
+        <ul class="chips"><li>Node.js / Express</li><li>React</li><li>Next.js</li><li>PWA</li><li>Java Swing</li><li>xlwings (Excel)</li><li>Chrome Extensions</li><li>Git / GitHub Pages</li></ul>
+      </div>
+      <div class="stack-group">
+        <h3>Video, animación y 3D</h3>
+        <ul class="chips"><li>Remotion</li><li>Manim</li><li>FFmpeg</li><li>Creatomate</li><li>Veo 3</li><li>Voz sintética (TTS)</li><li>Blender</li></ul>
       </div>
     </div>
 
@@ -276,6 +288,7 @@ ul { margin: 0; padding: 0; list-style: none; }
         <li>Prospección de clientes con IA</li>
         <li>Propuestas con cálculo de ROI</li>
         <li>Carruseles y reels para redes</li>
+        <li>Videos educativos animados</li>
       </ul>
     </div>
 
@@ -287,8 +300,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
   <main class="main">
     <section>
-      <p class="lede">Construyo <strong>asistentes de IA y automatizaciones a medida</strong> para negocios que atienden por WhatsApp, redes o teléfono. Conecto las cuentas de Meta, armo la publicidad que trae los mensajes y dejo un agente que responde, califica y registra cada pedido o cliente sin que nadie tenga que copiarlo a mano.</p>
-      <p class="since">Automatizando con n8n desde 2025 · 25 workflows en instancia propia · proyectos en México</p>
+      <p class="lede">Construyo <strong>asistentes de IA y automatizaciones a medida</strong> para negocios que atienden por WhatsApp, redes o teléfono. Conecto las cuentas de Meta, armo la publicidad que trae los mensajes y dejo un agente que responde, califica y registra cada pedido o cliente sin que nadie tenga que copiarlo a mano. También produzco los videos que lo promocionan, editados y animados con IA.</p>
+      <p class="since">Automatizando con n8n desde 2025 · más de 30 workflows en servidor propio · proyectos en México</p>
     </section>
 
     <section>
@@ -315,8 +328,16 @@ ul { margin: 0; padding: 0; list-style: none; }
           <p>Punto de venta en el celular, paneles de pedidos, apps para comunidades y tiendas en línea. Datos editables por el propio negocio.</p>
         </div>
         <div>
-          <h3>Contenido y estrategia de captación</h3>
-          <p>Carruseles y reels generados por código, oferta y embudo de venta, guiones de llamada y prospección de clientes potenciales.</p>
+          <h3>Bots de Telegram para la operación</h3>
+          <p>El equipo registra entradas, salidas, gastos o pedidos escribiendo como habla. La IA lo interpreta, lo valida y lo guarda en Excel, Sheets o una base de datos.</p>
+        </div>
+        <div>
+          <h3>Edición de video con IA</h3>
+          <p>Reels de producto con estilo de anuncio, reels con subtítulos y cortes automáticos, videos educativos animados y Shorts generados de punta a punta.</p>
+        </div>
+        <div>
+          <h3>Estrategia de captación</h3>
+          <p>Oferta y embudo de venta, carruseles para Instagram, guiones de llamada y prospección de clientes potenciales.</p>
         </div>
       </div>
     </section>
@@ -386,6 +407,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 
       <article class="case tilt">
         <div class="case-head">
+          <h3>Inventario por Telegram para un taller</h3>
+          <span class="case-meta">Fabricante de equipo de acero inoxidable · 2026</span>
+        </div>
+        <p class="case-desc">El dueño y sus empleados registran entradas y salidas de material escribiéndole a un bot de Telegram. Claude entiende el mensaje y el cambio aparece en el Excel de inventario de la PC del taller, sin tocar sus fórmulas.</p>
+        <ul class="points">
+          <li>Workflow n8n de 49 nodos con roles de dueño y empleado: solo el dueño da de alta materiales o los edita.</li>
+          <li>Rechaza salidas mayores a la existencia y avisa cuando un material está por agotarse.</li>
+          <li>Script en Python (xlwings) que sincroniza el Excel de escritorio con n8n, instalado en la PC del cliente.</li>
+          <li>Registro de adeudos de empleados y reporte web con acceso por código.</li>
+        </ul>
+        <ul class="tags"><li>Telegram</li><li>n8n</li><li>Claude</li><li>Python</li><li>Excel</li></ul>
+      </article>
+
+      <article class="case tilt">
+        <div class="case-head">
           <h3>Vendedor IA para WhatsApp</h3>
           <span class="case-meta">Solución para negocios high-ticket</span>
         </div>
@@ -397,6 +433,28 @@ ul { margin: 0; padding: 0; list-style: none; }
         </ul>
         <ul class="tags"><li>WhatsApp Cloud API</li><li>n8n</li><li>RAG</li><li>Memoria conversacional</li></ul>
       </article>
+    </section>
+
+    <section>
+      <h2 class="section-title">Video y animación con IA</h2>
+      <div class="more">
+        <div class="tilt">
+          <h3>Reels de producto estilo anuncio 3D</h3>
+          <p>Estufas y parrillas industriales presentadas como un anuncio de tecnología: fondo oscuro, foco de luz, destellos en los cortes y vapor. Música sintetizada y audio a −14 LUFS para redes.</p>
+        </div>
+        <div class="tilt">
+          <h3>Video educativo de 8:50 min</h3>
+          <p>Clase de cálculo vectorial animada en dos versiones, Remotion y Manim (estilo 3Blue1Brown), con voz sintética sincronizada y subtítulos.</p>
+        </div>
+        <div class="tilt">
+          <h3>Shorts automáticos para YouTube</h3>
+          <p>Workflow que escribe el guion con IA, busca los clips, genera voz y subtítulos, renderiza, sube el Short y avisa por Telegram. La primera prueba generó y subió un Short en unos 100 segundos.</p>
+        </div>
+        <div class="tilt">
+          <h3>Reel con motion graphics</h3>
+          <p>Video promocional animado por código con Remotion: escenas, subtítulos sincronizados y voz en off.</p>
+        </div>
+      </div>
     </section>
 
     <section>
@@ -423,16 +481,24 @@ ul { margin: 0; padding: 0; list-style: none; }
           <p>Servidor en Node.js que conecta un negocio con la plataforma de agentes de Meta para WhatsApp: webhooks firmados y carga de la base de conocimiento.</p>
         </div>
         <div class="tilt">
-          <h3>Reel con motion graphics</h3>
-          <p>Video promocional animado por código con Remotion: escenas, subtítulos sincronizados y voz en off.</p>
+          <h3>Propuestas y cuestionarios web</h3>
+          <p>Cuestionarios en lenguaje simple para definir el proyecto y cotizaciones interactivas con prueba real y retorno estimado, listas para mandar por WhatsApp.</p>
         </div>
         <div class="tilt">
-          <h3>Cuestionarios de descubrimiento</h3>
-          <p>Formularios en lenguaje simple para que el cliente defina su app o tienda antes de construir. Las respuestas llegan por correo.</p>
+          <h3>CRM a medida</h3>
+          <p>Tablero de clientes por etapa, con el historial de cada sesión, entregables y tareas. <a href="https://eh-jona-01.github.io/crm-demo/" target="_blank" rel="noopener">Ver demo</a></p>
         </div>
         <div class="tilt">
-          <h3>Propuestas como página web</h3>
-          <p>Cotizaciones interactivas que muestran el problema, la solución, una prueba real y lo que incluye, listas para mandar por WhatsApp.</p>
+          <h3>Asistente financiero por Telegram</h3>
+          <p>Registra gastos e ingresos escritos en lenguaje natural, lee los avisos de los bancos por correo y compara contra el presupuesto en Google Sheets.</p>
+        </div>
+        <div class="tilt">
+          <h3>Laberinto 3D en Java y Blender</h3>
+          <p>Juego en primera persona programado en Java y llevado después a Blender con su API de Python. También figuras 3D animadas en Java.</p>
+        </div>
+        <div class="tilt">
+          <h3>Bot de trading con IA (en pruebas)</h3>
+          <p>Expert Advisor en MQL5 para MetaTrader 5 que consulta a Claude vía n8n antes de entrar, con límite de riesgo por operación. Estrategia en Pine Script.</p>
         </div>
       </div>
     </section>
@@ -481,9 +547,11 @@ ul { margin: 0; padding: 0; list-style: none; }
       { id: "at", label: "Airtable", pos: [3.4, -1.0, -0.8] },
       { id: "mail", label: "Email", pos: [2.0, 2.9, -1.6] },
       { id: "ads", label: "Meta Ads", pos: [-0.4, -3.3, -2.4] },
-      { id: "rag", label: "Base de conocimiento", pos: [1.2, -2.4, 1.8] }
+      { id: "rag", label: "Base de conocimiento", pos: [1.2, -2.4, 1.8] },
+      { id: "tg", label: "Telegram", pos: [4.3, 1.6, 1.9] },
+      { id: "gs", label: "Google Sheets", pos: [4.0, -2.4, 1.2] }
     ];
-    var edges = [["ads","wa"],["ads","ig"],["ads","ms"],["wa","ai"],["ig","ai"],["ms","ai"],["tel","ai"],["rag","ai"],["ai","n8n"],["n8n","at"],["n8n","mail"]];
+    var edges = [["ads","wa"],["ads","ig"],["ads","ms"],["wa","ai"],["ig","ai"],["ms","ai"],["tel","ai"],["rag","ai"],["ai","n8n"],["n8n","at"],["n8n","mail"],["n8n","tg"],["n8n","gs"]];
     var byId = {};
     var green = new THREE.Color("#5FD3B3"), orange = new THREE.Color("#F08A4B"), soft = new THREE.Color("#A3B8B1");
 
