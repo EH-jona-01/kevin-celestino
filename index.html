@@ -80,6 +80,18 @@ ul { margin: 0; padding: 0; list-style: none; }
 .edu h3 { font-family: var(--f-body); font-size: 14px; font-weight: 600; line-height: 1.35; }
 .edu-meta { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); margin: 4px 0 8px; }
 .edu .side-list li { font-size: 12.5px; color: var(--muted); }
+.cert-thumb { margin-top: 12px; width: 100%; padding: 0; display: grid; gap: 6px; text-align: left; cursor: zoom-in; overflow: hidden;
+  background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; color: var(--accent); font: 600 12.5px var(--f-body); }
+.cert-thumb img { display: block; width: 100%; height: 110px; object-fit: cover; object-position: top; }
+.cert-thumb span { padding: 0 10px 8px; }
+.cert-thumb:hover { border-color: var(--accent); }
+.cert-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+dialog.cert { padding: 0; border: 0; border-radius: 6px; width: min(920px, 94vw); max-height: 92vh; overflow: auto; background: var(--sheet); color: var(--ink); }
+dialog.cert::backdrop { background: rgba(5, 12, 10, 0.72); }
+dialog.cert img { display: block; width: 100%; height: auto; }
+.cert-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; padding: 10px 14px; font-size: 13px; color: var(--muted); }
+.cert-bar .btn { margin-top: 0; }
+[hidden] { display: none !important; }
 
 /* Columna principal */
 .main { padding: 36px 40px; display: flex; flex-direction: column; gap: 34px; min-width: 0; }
@@ -268,6 +280,10 @@ ul { margin: 0; padding: 0; list-style: none; }
         <li>Web con bases de datos</li>
         <li>Aplicaciones móviles</li>
       </ul>
+      <button class="cert-thumb screen-only" id="cert-open" type="button" aria-haspopup="dialog">
+        <img src="certificado-prepa.jpg" alt="" loading="lazy">
+        <span>Ver certificado SEP</span>
+      </button>
     </div>
 
     <div>
@@ -538,6 +554,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   </main>
 </div>
 
+<dialog class="cert screen-only" id="cert-dialog" aria-label="Certificado de terminación de estudios">
+  <img src="certificado-prepa.jpg" alt="Certificado de Terminación de Estudios de la SEP: Kevin Jonathan Celestino Cruz, Bachillerato tecnológico con la carrera técnica en Programación, CETIS No. 146, del 21 de septiembre de 2021 al 16 de julio de 2024.">
+  <div class="cert-bar">
+    <span>Datos personales y sellos ocultos por privacidad.</span>
+    <button class="btn" id="cert-close" type="button">Cerrar</button>
+  </div>
+</dialog>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function () {
@@ -706,6 +730,18 @@ ul { margin: 0; padding: 0; list-style: none; }
       });
       el.addEventListener("pointerleave", function () { el.classList.remove("is-tilting"); el.style.transform = ""; });
     });
+  }
+
+  /* ---------- Certificado ---------- */
+  var certDlg = document.getElementById("cert-dialog"), certOpen = document.getElementById("cert-open");
+  if (certDlg && certOpen) {
+    if (typeof certDlg.showModal !== "function") {
+      certOpen.hidden = true;
+    } else {
+      certOpen.addEventListener("click", function () { certDlg.showModal(); });
+      document.getElementById("cert-close").addEventListener("click", function () { certDlg.close(); });
+      certDlg.addEventListener("click", function (e) { if (e.target === certDlg) certDlg.close(); });
+    }
   }
 
   /* ---------- Demo de chat ---------- */
